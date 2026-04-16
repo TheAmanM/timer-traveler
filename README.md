@@ -1,21 +1,23 @@
-# React + TypeScript + Vite + shadcn/ui
+# Timer
 
-This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
+The heaviest weight is the one you haven't picked up yet.
 
-## Adding components
+This application leverages the 5-minute Rule, a cognitive behavioral technique designed to bypass procrastination by lowering the psychological activation energy required to begin a task. The premise is simple: set the dial for five minutes and commit to intense, unforgiving focus.
 
-To add components to your app, run the following command:
+By the time the timer ends, the mental barrier is broken. You are already in motion, and the momentum naturally carries you forward.
+
+### Features
+
+- **Fluid Selection:** Native, swipe-based dials for precise input without the friction of a keyboard.
+- **Absolute Monochrome:** A strict black, white, and grey palette designed to reduce cognitive load.
+- **Theme Adaptation:** Seamless transitions between light and dark modes, or locked to your system preference.
+- **Persistent Memory:** A localized, chronological history of your sessions, grouped by day and date.
+
+### Development
+
+Clone the repository and run the following commands to start the local development server:
 
 ```bash
-npx shadcn@latest add button
-```
-
-This will place the ui components in the `src/components` directory.
-
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button"
+npm install
+npm run dev
 ```
