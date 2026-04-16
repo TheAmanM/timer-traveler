@@ -127,18 +127,40 @@ const WheelPicker: React.FC<WheelPickerProps> = ({
   label,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null)
+  const hasInitializedScroll = useRef(false)
+  const isProgrammaticScroll = useRef(false)
   const ITEM_HEIGHT = 64
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = value * ITEM_HEIGHT
+    const picker = scrollRef.current
+    if (!picker) return
+
+    const top = value * ITEM_HEIGHT
+
+    if (!hasInitializedScroll.current) {
+      picker.scrollTop = top
+      hasInitializedScroll.current = true
+      return
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+
+    if (Math.abs(picker.scrollTop - top) < 1) return
+
+    isProgrammaticScroll.current = true
+    picker.scrollTo({ top, behavior: "smooth" })
+  }, [value])
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const y = e.currentTarget.scrollTop
     const index = Math.round(y / ITEM_HEIGHT)
+
+    if (isProgrammaticScroll.current) {
+      // Keep auto-scroll locked until it reaches the target's nearest snap option.
+      if (index === value) {
+        isProgrammaticScroll.current = false
+      }
+      return
+    }
+
     if (index !== value && index >= 0 && index <= range) {
       onChange(index)
     }
